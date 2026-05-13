@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>麵匠 — 日式拉麵</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0a0a0a;
+      --charcoal: #1a1515;
+      --red: #c41e3a;
+      --gold: #d4a843;
+      --cream: #f5ede0;
+      --white: #ffffff;
+      --text: #2a1a1a;
+      --gray: #888;
+      --border: #3a2020;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(26,21,21,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'Noto Sans TC', sans-serif; font-size: 22px; font-weight: 700; color: var(--red); text-decoration: none; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { color: var(--cream); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta { background: var(--red); color: var(--white) !important; padding: 9px 22px; border-radius: 100px; font-size: 13px !important; font-weight: 600 !important; transition: background 0.2s; }
+    .nav-cta:hover { background: #a01830; }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; background: var(--charcoal); padding: 0 48px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; left: -100px; bottom: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(196,30,58,0.15) 0%, transparent 70%); border-radius: 50%; }
+    .hero-content { flex: 1; max-width: 560px; padding: 120px 0; position: relative; z-index: 1; }
+    .hero-badge { display: inline-block; background: rgba(196,30,58,0.15); color: var(--red); border: 1px solid rgba(196,30,58,0.3); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 24px; }
+    .hero h1 { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(44px, 7vw, 72px); font-weight: 700; line-height: 1.2; color: var(--cream); margin-bottom: 24px; }
+    .hero h1 em { font-style: normal; color: var(--red); }
+    .hero-sub { font-size: 16px; color: rgba(245,237,224,0.6); font-weight: 300; margin-bottom: 36px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-red { background: var(--red); color: var(--white); padding: 14px 32px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-red:hover { background: #a01830; transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid var(--gold); color: var(--gold); padding: 14px 32px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-outline:hover { background: rgba(212,168,67,0.1); }
+    .hero-img-col { flex: 1; display: flex; justify-content: center; align-items: center; padding: 120px 0; }
+    .hero-img { width: 100%; max-width: 460px; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; box-shadow: 0 40px 80px rgba(0,0,0,0.5); }
+
+    .marquee-strip { background: var(--red); padding: 12px 0; overflow: hidden; }
+    .marquee-track { display: flex; gap: 60px; animation: marquee 25s linear infinite; white-space: nowrap; }
+    .marquee-strip span { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .ramen-section { padding: 100px 48px; background: var(--cream); }
+    .section-header { max-width: 1100px; margin: 0 auto 56px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .section-header h2 { font-family: 'Noto Sans TC', sans-serif; font-size: 32px; font-weight: 700; color: var(--text); }
+    .section-header p { font-size: 15px; color: var(--gray); margin-top: 6px; }
+    .ramen-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .ramen-card { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; }
+    .ramen-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(196,30,58,0.1); }
+    .ramen-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .ramen-card-body { padding: 28px; }
+    .ramen-tag { display: inline-block; background: rgba(196,30,58,0.08); color: var(--red); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 2px; margin-bottom: 12px; }
+    .ramen-card h3 { font-family: 'Noto Sans TC', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .ramen-card p { font-size: 13px; color: var(--gray); margin-bottom: 16px; line-height: 1.7; }
+    .ramen-footer { display: flex; justify-content: space-between; align-items: center; }
+    .ramen-price { font-size: 22px; font-weight: 700; color: var(--red); }
+    .ramen-cal { font-size: 12px; color: var(--gray); }
+
+    .soup-section { background: var(--charcoal); padding: 80px 48px; }
+    .soup-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    .soup-item h3 { font-family: 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 700; color: var(--red); margin-bottom: 8px; }
+    .soup-item p { font-size: 13px; color: rgba(245,237,224,0.5); }
+
+    .locations { padding: 100px 48px; background: var(--cream); }
+    .locations-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .location-card { background: var(--white); border-radius: 16px; padding: 36px; border: 1px solid rgba(0,0,0,0.05); }
+    .location-card h3 { font-family: 'Noto Sans TC', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .location-card p { font-size: 14px; color: var(--gray); margin-bottom: 4px; }
+    .location-status { margin-top: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    .cta-band { background: var(--red); padding: 80px 48px; text-align: center; }
+    .cta-band h2 { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(24px, 4vw, 40px); font-weight: 700; color: var(--white); margin-bottom: 16px; }
+    .cta-band p { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 32px; }
+    .btn-white { background: var(--white); color: var(--red); padding: 14px 32px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-white:hover { background: var(--cream); transform: translateY(-1px); }
+
+    footer { background: var(--black); padding: 64px 48px 32px; border-top: 1px solid var(--border); }
+    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { font-size: 24px; display: inline-block; margin-bottom: 16px; color: var(--red); }
+    .footer-brand p { font-size: 13px; color: rgba(245,237,224,0.4); line-height: 1.8; }
+    .footer-col h4 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { color: rgba(245,237,224,0.4); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 32px; border-top: 1px solid var(--border); font-size: 12px; color: rgba(245,237,224,0.3); display: flex; justify-content: space-between; }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hero { flex-direction: column; padding: 0 24px; }
+      .hero-content { padding: 120px 0 40px; }
+      .hero-img-col { padding: 0 0 60px; }
+      .ramen-grid, .locations-grid { grid-template-columns: 1fr; }
+      .soup-inner { grid-template-columns: 1fr 1fr; }
+      .section-header { flex-direction: column; gap: 12px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">麵匠</a>
+  <ul class="nav-links">
+    <li><a href="#ramen">拉麵</a></li>
+    <li><a href="#soup">湯底</a></li>
+    <li><a href="#locations">據點</a></li>
+    <li><a href="#order" class="nav-cta">排隊登記</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🍜 日式拉麵 · 台北</div>
+    <h1>一碗拉麵<br><em>25 年</em><br>專注一件事</h1>
+    <p class="hero-sub">東京新宿修業 8 年，返台後在台北車庫开店。一碗豚骨魚介，只用本地食材。</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-red">排隊登記</a>
+      <a href="#ramen" class="btn-outline">查看菜單</a>
+    </div>
+  </div>
+  <div class="hero-img-col">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="日式拉麵">
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>🍜 豚骨魚介 &nbsp;&nbsp;🔥 每日熬湯 &nbsp;&nbsp;🥬 在地食材 &nbsp;&nbsp;📍 台北 2 店 &nbsp;&nbsp;⏱️ 限量供應</span>
+    <span>🍜 豚骨魚介 &nbsp;&nbsp;🔥 每日熬湯 &nbsp;&nbsp;🥬 在地食材 &nbsp;&nbsp;📍 台北 2 店 &nbsp;&nbsp;⏱️ 限量供應</span>
+  </div>
+</div>
+
+<section class="ramen-section" id="ramen">
+  <div class="section-header">
+    <div>
+      <h2>本日拉麵</h2>
+      <p>每日 4 款，售完為止</p>
+    </div>
+    <a href="#" style="color:var(--red);font-size:14px;font-weight:600;text-decoration:none;">完整菜單 →</a>
+  </div>
+  <div class="ramen-grid">
+    <div class="ramen-card">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="豚骨拉麵">
+      <div class="ramen-card-body">
+        <span class="ramen-tag">招牌</span>
+        <h3>豚骨魚介拉麵</h3>
+        <p>豚骨濃湯加入小魚乾熬煮，層次分明。麵條中粗直麵，叉燒兩片、半熟蛋</p>
+        <div class="ramen-footer">
+          <span class="ramen-cal">熱湯 / 大碗</span>
+          <span class="ramen-price">NT$ 260</span>
+        </div>
+      </div>
+    </div>
+    <div class="ramen-card">
+      <img src="https://images.unsplash.com/photo-1603112712779-9012f4be2ea4?w=600&q=80" alt="醬油拉麵">
+      <div class="ramen-card-body">
+        <span class="ramen-tag">經典</span>
+        <h3>正油拉麵</h3>
+        <p>老抽調和醬油湯底，清爽回甘。細麵條，叉燒三片</p>
+        <div class="ramen-footer">
+          <span class="ramen-cal">清湯 / 小碗</span>
+          <span class="ramen-price">NT$ 220</span>
+        </div>
+      </div>
+    </div>
+    <div class="ramen-card">
+      <img src="https://images.unsplash.com/photo-1614154054330-7f6843c0d5bd?w=600&q=80" alt="味噌拉麵">
+      <div class="ramen-card-body">
+        <span class="ramen-tag">限定</span>
+        <h3>赤味噌拉麵</h3>
+        <p>北海道赤味噌，辣勁適中。配料：玉米筍、筍乾、豆芽</p>
+        <div class="ramen-footer">
+          <span class="ramen-cal">辣味 / 中碗</span>
+          <span class="ramen-price">NT$ 245</span>
+        </div>
+      </div>
+    </div>
+    <div class="ramen-card">
+      <img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=600&q=80" alt="沾麵">
+      <div class="ramen-card-body">
+        <span class="ramen-tag">新品</span>
+        <h3>特製沾麵</h3>
+        <p>特濃豚骨沾汁，配極太麵條，冰鎮後沾食。叉燒四片+溏心蛋</p>
+        <div class="ramen-footer">
+          <span class="ramen-cal">冷食 / 大碗</span>
+          <span class="ramen-price">NT$ 280</span>
+        </div>
+      </div>
+    </div>
+    <div class="ramen-card">
+      <img src="https://images.unsplash.com/photo-1619221882220-947b3d3c8861?w=600&q=80" alt="鹽味拉麵">
+      <div class="ramen-card-body">
+        <span class="ramen-tag">經典</span>
+        <h3>鹽味拉麵</h3>
+        <p>法國海鹽調味，清爽透亮湯底，最能喝出雞骨原味</p>
+        <div class="ramen-footer">
+          <span class="ramen-cal">清湯 / 小碗</span>
+          <span class="ramen-price">NT$ 210</span>
+        </div>
+      </div>
+    </div>
+    <div class="ramen-card">
+      <img src="https://images.unsplash.com/photo-1591814468924-caf88d1232e1?w=600&q=80" alt="叉燒飯">
+      <div class="ramen-card-body">
+        <span class="ramen-tag">附餐</span>
+        <h3>叉燒飯</h3>
+        <p>低溫烹調叉燒切片，鋪在白飯上，淋拉麵醬油，一口入魂</p>
+        <div class="ramen-footer">
+          <span class="ramen-cal">附餐</span>
+          <span class="ramen-price">NT$ 90</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soup-section" id="soup">
+  <div class="soup-inner">
+    <div class="soup-item"><h3>豚骨</h3><p>大骨熬 48 小時</p></div>
+    <div class="soup-item"><h3>魚介</h3><p>小魚乾 + 柴魚片</p></div>
+    <div class="soup-item"><h3>地雞</h3><p>放養土雞 12 小時</p></div>
+    <div class="soup-item"><h3>蔬菜</h3><p>洋蔥 + 青蔥 + 薑</p></div>
+  </div>
+</section>
+
+<section class="locations" id="locations">
+  <div class="locations-grid">
+    <div class="location-card">
+      <h3>台北・公館店</h3>
+      <p>台北市大安區羅斯福路四段 78 號</p>
+      <p>捷運公館站 1 號出口步行 4 分鐘</p>
+      <p>11:30 - 14:30 / 17:30 - 21:30</p>
+      <div class="location-status"><span class="status-dot"></span><span style="color:var(--red)">營業中</span></div>
+    </div>
+    <div class="location-card">
+      <h3>台北・東區店</h3>
+      <p>台北市大安區忠孝東路四段 118 號</p>
+      <p>捷運忠孝敦化站步行 5 分鐘</p>
+      <p>11:30 - 14:30 / 17:30 - 22:00</p>
+      <div class="location-status"><span class="status-dot"></span><span style="color:var(--red)">營業中</span></div>
+    </div>
+    <div class="location-card">
+      <h3>新北・板橋店</h3>
+      <p>新北市板橋區中山路一段 168 號</p>
+      <p>捷運府中站步行 6 分鐘</p>
+      <p>11:30 - 14:30 / 17:30 - 21:00</p>
+      <div class="location-status"><span class="status-dot" style="background:#facc15"></span><span style="color:#facc15">明日 11:30</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="order">
+  <h2>每日限量 100 碗</h2>
+  <p>我們不放號碼牌，現場排隊。排隊前可先在線上登記，保留等候時間</p>
+  <a href="#" class="btn-white">線上排隊登記 →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">麵匠</a>
+      <p>一碗拉麵，25 年專注一件事。用本地食材，呈現日本職人精神。</p>
+    </div>
+    <div class="footer-col">
+      <h4>拉麵</h4>
+      <ul>
+        <li><a href="#">豚骨魚介</a></li>
+        <li><a href="#">正油拉麵</a></li>
+        <li><a href="#">味噌拉麵</a></li>
+        <li><a href="#">特製沾麵</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>聯絡</h4>
+      <ul>
+        <li><a href="mailto:info@menkoh.tw">info@menkoh.tw</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 麵匠 Menkoh Ramen. All rights reserved.</span>
+    <span>台北市大安區羅斯福路四段 78 號</span>
+  </div>
+</footer>
+
+</body>
+</html>
